@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+python3 -B -m min_check samples/valid.csv >/dev/null
+python3 -B -m min_check --json samples/valid.csv >/dev/null
+python3 -B -m min_check samples/edge-cases.json >/dev/null
+expect() {
+    code=$1
+    shift
+    actual=0
+    python3 -B -m min_check "$@" >/dev/null 2>&1 || actual=$?
+    [ "$actual" -eq "$code" ]
+}
+expect 1 --flat-file samples/edge-cases.json
+expect 1 samples/bad.csv
+expect 1 --orgids samples/orgids.txt samples/valid.csv
+expect 2 samples/orgids.txt
+expect 2 samples/missing.csv

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "min-check"
+version = "0.1.0"
+description = "Offline validator for synthetic 18-digit Mortgage Identification Numbers (MINs), check digits, and Org ID membership."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["mortgage", "mers", "min", "luhn", "fintech", "validation", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+min-check = "min_check.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/min-check"
+Repository = "https://github.com/bde-labs/min-check"
+Issues = "https://github.com/bde-labs/min-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["min_check*"]
